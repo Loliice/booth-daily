@@ -1,177 +1,272 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Booth近期VRchat免费、热门商品/每日10：00更新 · 2026-12-07</title>
 <style>
+/*THEME_CSS_START*/
 :root{
-  --bg:#f6f7fb; --card:#fff; --ink:#1d2130; --muted:#7c839a; --line:#e9ebf3;
-  --brand:#e04a3f; --brand-soft:#fff0ed; --free:#0e9d6e; --blue:#5a6cf0;
-  --warn:#c77a15; --shadow:0 4px 14px rgba(29,33,48,.055);
+  --ink:#141414; --paper:#fffdf4; --bg:#fff4c9; --yellow:#ffd600; --red:#e8112d;
+  --pink:#ff3d8b; --blue:#1e5cff; --cyan:#00b7e8; --orange:#ff8a00; --free:#00884f;
+  --muted:#5f5a4d; --line:#141414; --brand:#e8112d; --warn:#b85a00;
+  --font:"Hiragino Maru Gothic ProN","Hiragino Sans","M PLUS Rounded 1c","Yu Gothic UI",
+    "Meiryo","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
-  -webkit-font-smoothing:antialiased}
-.wrap{max-width:1380px;margin:0 auto;padding:0 30px}
-.masthead{position:relative;overflow:hidden;padding:40px 0 30px;
-  background:linear-gradient(115deg,#fff3ef 0%,#fdf7f1 42%,#f0f3ff 100%);
-  border-bottom:1px solid var(--line)}
-.masthead:before{content:"";position:absolute;width:420px;height:420px;right:-90px;top:-210px;
-  background:radial-gradient(circle,rgba(224,74,63,.16),transparent 65%)}
-.masthead:after{content:"";position:absolute;width:380px;height:380px;left:28%;bottom:-280px;
-  background:radial-gradient(circle,rgba(90,108,240,.14),transparent 65%)}
-.masthead .wrap{position:relative;z-index:1}
-.kicker{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--brand)}
-h1{margin:0;font-size:32px;line-height:1.25;letter-spacing:-.02em;font-weight:750}
-.sub{margin:10px 0 0;color:#626a80;font-size:13px;line-height:1.7}
-.notice{margin:20px 0 0;padding:0 18px;border-radius:12px;background:rgba(255,255,255,.78);
-  border:1px solid #f0e2dc;box-shadow:0 2px 8px rgba(29,33,48,.04)}
-.notice summary{cursor:pointer;list-style:none;padding:11px 0;font-size:12px;font-weight:700;
-  color:#9a4b3e;display:flex;align-items:center;gap:8px}
-.notice summary::-webkit-details-marker{display:none}
-.notice summary:before{content:"+";font-size:15px;font-weight:700;color:#c78b2a}
-.notice[open] summary:before{content:"\2212"}
-.notice p{margin:0 0 7px;font-size:11.7px;line-height:1.72;color:#5d6478}
-.notice p:last-child{margin-bottom:13px}
-.notice b{color:#9a4b3e;font-weight:700}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(232,17,45,.14) 1.6px,transparent 1.9px);
+  background-size:16px 16px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1380px;margin:0 auto;padding:0 28px}
+
+/* Masthead: concentrated speed lines behind a telop-style title. */
+.masthead{position:relative;overflow:hidden;padding:46px 0 40px;background:var(--yellow);
+  border-bottom:4px solid var(--ink)}
+.masthead:before{content:"";position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;
+  transform:translate(-50%,-50%);pointer-events:none;opacity:.6;
+  background:repeating-conic-gradient(from 0deg,#fff 0deg 2.2deg,transparent 2.2deg 7.5deg)}
+.masthead:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 32% 55%,rgba(255,214,0,1) 0,rgba(255,214,0,.86) 30%,rgba(255,214,0,0) 66%)}
+.masthead .wrap{position:relative;z-index:1;padding-right:170px}
+.masthead .wrap:after{content:"DAILY!";position:absolute;right:40px;top:-6px;width:100px;height:100px;
+  display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;letter-spacing:.02em;
+  background:var(--red);border:3px solid var(--ink);border-radius:50%;
+  box-shadow:4px 4px 0 var(--ink);text-shadow:2px 2px 0 var(--ink);
+  transform:rotate(12deg);animation:wobble 2.6s ease-in-out infinite}
+.kicker{display:inline-block;margin:0 0 16px;padding:5px 14px 5px 12px;font-size:12px;font-weight:900;
+  letter-spacing:.18em;color:var(--yellow);background:var(--ink);transform:skew(-10deg);
+  box-shadow:3px 3px 0 var(--red)}
+/* The title must stay one line on desktop: its width scales with the viewport
+   so "10：" and "00更新" are never split across two lines. */
+h1{margin:0;max-width:none;white-space:nowrap;line-height:1.25;font-weight:900;
+  font-size:clamp(14px,calc((100vw - 198px)/23.54),48px);
+  letter-spacing:.01em;color:#fff;transform:rotate(-1.5deg);transform-origin:left center;
+  text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),
+    0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink),7px 7px 0 var(--red)}
+.sub{margin:12px 0 0;font-size:13px;font-weight:700}
+
 /*ARCHIVE_CSS_START*/
-/* Shared header note; this marked CSS block is synced to every archived issue. */
-.delay-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
-.archivebar{background:#fff;border-bottom:1px solid var(--line)}
+/* Header note and past-issue strip; synced to every archived issue. */
+.delay-note{display:inline-flex;align-items:center;gap:8px;margin:20px 0 0;padding:6px 15px 6px 7px;
+  font-size:13px;font-weight:800;line-height:1.5;color:#fff;background:var(--red);
+  border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+.delay-note:before{content:"!";display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;
+  background:var(--yellow);color:var(--ink);font-weight:900;border:2px solid var(--ink)}
+.archivebar{position:relative;background:var(--paper);border-bottom:3px solid var(--ink)}
 .archivebar .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px;
   padding-top:10px;padding-bottom:10px;overflow-x:visible}
-.archive-label{font-size:11px;color:#9299ad;font-weight:650;letter-spacing:.04em}
-.archivebar a,.archivebar .cur{display:inline-block;padding:4px 10px;border-radius:999px;
-  font-size:11.5px;border:1px solid var(--line);color:var(--muted);
-  text-decoration:none;white-space:nowrap}
-.archivebar a:hover{border-color:var(--brand);color:var(--brand)}
-.archivebar .cur{background:#eef3ff;border-color:#c9d8ff;color:var(--brand);font-weight:650}
+.archive-label{font-size:12px;font-weight:900;color:#fff;background:var(--ink);padding:3px 10px;
+  border-radius:6px;transform:rotate(-2deg)}
+.archivebar a,.archivebar .cur{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;
+  font-weight:800;border:2px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;
+  white-space:nowrap;box-shadow:2px 2px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.archivebar .cur{background:var(--yellow);font-weight:900}
 .archivebar .recent{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px}
-.archivebar .step{border-style:dashed}
-.archivebar .all{margin-left:auto;border-color:#c9d8ff;background:#eef3ff;
-  color:var(--brand);font-weight:650}
-/*ARCHIVE_CSS_END*/
-.jumpbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.jumpbar .wrap{display:flex;align-items:center;gap:10px;height:60px;
-  overflow-x:auto;scrollbar-width:none}
-.jumpbar .wrap::-webkit-scrollbar{display:none}
-.jumpbar a{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;
-  background:#f2f3f8;color:#4c5368;text-decoration:none;font-size:13px;font-weight:600;
-  border:1px solid transparent;transition:.2s;white-space:nowrap;flex:0 0 auto}
-.jumpbar a span:not(.zh){font-size:11px;padding:1px 7px;border-radius:999px;background:#fff;color:#8a90a5}
-.jumpbar a:hover{transform:translateY(-1px);color:var(--ink)}
-.jumpbar a.on{background:var(--brand-soft);border-color:#f6cfc8;color:var(--brand)}
-.jumpbar a.on span:not(.zh){background:#fff;color:var(--brand)}
-.jumpbar .spacer{flex:1 0 8px}
-.jumpbar .tiny{font-size:11.5px;color:#a0a6b8;white-space:nowrap;flex:0 0 auto}
-.zh-toggle{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
-  background:#f2f3f8;color:#4c5368;font:inherit;font-size:13px;font-weight:600;
-  border:1px solid transparent;cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:.2s}
-.zh-toggle:hover{transform:translateY(-1px);color:var(--ink)}
-.zh-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.zh-toggle.on{background:#eef0ff;border-color:#d7ddff;color:#4b5bd4}
-.section{padding:36px 0 6px;scroll-margin-top:72px}
-.section-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
-  padding-left:15px;border-left:4px solid var(--brand);margin:0 0 18px}
-.section-head h2{margin:0;font-size:21px;font-weight:720;letter-spacing:-.01em}
-.section-head .count{font-size:12px;font-weight:700;color:var(--brand);
-  background:#fff0ed;padding:3px 9px;border-radius:999px}
-.section-head .note{margin-left:auto;color:var(--muted);font-size:12.5px}
-#hot .section-head{border-left-color:var(--blue)}
-#hot .section-head .count{color:var(--blue);background:#eef0ff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow);
-  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
-  animation:rise .5s ease backwards}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.card:hover{transform:translateY(-5px);border-color:#d8dceb;box-shadow:0 16px 30px rgba(29,33,48,.13)}
-.media{background:#eff0f6}
-.hero{aspect-ratio:1/1;overflow:hidden;background:linear-gradient(135deg,#f4f5fa,#e9ebf4)}
-.hero img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;
-  transition:transform .45s ease,opacity .25s ease}
-.hero img.ready{opacity:1}
-.hero img.fit-contain{object-fit:contain;background:#fbfcff}
-.card:hover .hero img{transform:scale(1.045)}
-.thumbs{display:flex;gap:6px;padding:7px;background:#fff;min-height:60px}
-.thumb{flex:0 0 46px;height:46px;border-radius:9px;overflow:hidden;cursor:pointer;
-  border:2px solid transparent;opacity:.6;transition:opacity .2s,border-color .2s,transform .2s}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;
-  transition:opacity .25s ease}
-.thumb img.ready{opacity:1}
-.thumb:hover{opacity:1;transform:translateY(-2px)}
-.thumb.is-active{border-color:var(--brand);opacity:1}
-.info{display:flex;flex-direction:column;gap:8px;flex:1;padding:11px 12px 13px}
-.badges{display:flex;flex-wrap:wrap;gap:5px;min-height:20px}
-.badge{font-size:10.5px;line-height:1.5;padding:2px 7px;border-radius:6px;white-space:nowrap;
-  max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.badge.cat{background:#eceffe;color:#4b5bd4;font-weight:650}
-.badge.tag{background:#f1f2f7;color:#697088}
-.badge.rank{background:#fff0ed;color:var(--brand);font-weight:750}
-.badge.ok{background:#e6f7ef;color:#0b8a60;font-weight:650}
-.badge.warn{background:#fff3df;color:var(--warn);font-weight:650}
-.badge.day{background:#f5f6fa;color:#9aa1b4}
-.name{font-size:13px;line-height:1.5;font-weight:620;min-height:39px;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
-  overflow-wrap:anywhere}
-.card:hover .name{color:var(--brand)}
-.priceline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:auto}
-.price{font-size:12.5px;font-weight:730;letter-spacing:.01em}
-.price .jpy{display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:#8b91a4;letter-spacing:0}
-.card.free .price{color:var(--free)}
-.card.paid .price{color:var(--brand)}
-.date{font-size:10.5px;color:#a0a6b8;white-space:nowrap}
-.dl-btn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-end;
-  flex:0 0 32px;width:32px;height:32px;border-radius:10px;
-  background:#e6f7ef;color:#0b8a60;border:1px solid #c9ecd9;cursor:pointer;
-  transition:transform .18s ease,background .18s ease,color .18s ease;
-  -webkit-tap-highlight-color:transparent}
-.dl-btn:hover{background:#0b8a60;color:#fff;transform:translateY(-2px)}
-.dl-btn:active{transform:translateY(0)}
-.dl-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.dl-btn svg{width:17px;height:17px;display:block;pointer-events:none}
-.dl-menu{position:absolute;z-index:60;min-width:210px;max-width:300px;padding:6px;
-  background:#fff;border:1px solid var(--line);border-radius:12px;
-  box-shadow:0 14px 34px rgba(29,33,48,.18)}
-.dl-menu a{display:block;padding:8px 10px;border-radius:8px;font-size:12px;
-  line-height:1.45;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-.dl-menu a:hover{background:#f2f4fa;color:var(--brand)}
-.dl-menu .dl-meta{display:block;margin-top:2px;font-size:10.5px;color:var(--muted)}
-#partial{padding-top:28px;scroll-margin-top:72px}
-.partial-box{margin:0 0 4px;border:1px dashed #e3c79a;background:#fffaf1;border-radius:14px}
-.partial-note{margin:0;padding:13px 18px;font-size:13px;font-weight:650;color:#a26a12;line-height:1.7}
-.partial-box .grid{padding:0 16px 16px}
-.divider{height:1px;background:var(--line);margin:40px 0 0}
-.foot{padding:24px 0 40px;color:#9299ad;font-size:11.5px;line-height:1.9}
-.foot p{margin:0 0 4px}
+.archivebar .step{background:#d8f4ff}
+.archivebar .all{margin-left:auto;background:var(--red);color:#fff}
+@media(hover:hover){.archivebar a:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}}
 @media(max-width:760px){
-  .wrap{padding:0 16px}
-  .masthead{padding:30px 0 24px}
-  h1{font-size:24px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .section-head .note{margin-left:0;width:100%;line-height:1.6}
-  .jumpbar .tiny{display:none}
-  /* Three tabs plus the translation button must all stay visible on phones:
-     shorten the labels, then let the bar wrap instead of clipping a tab. */
-  .jumpbar .wrap{height:auto;min-height:52px;flex-wrap:wrap;overflow-x:visible;
-    gap:6px;padding-top:8px;padding-bottom:8px}
-  .jumpbar a{padding:6px 10px;font-size:11.5px;gap:5px}
-  .jumpbar a .zh{display:none}
-  .jumpbar a span:not(.zh){font-size:10px;padding:1px 5px}
-  .jumpbar .spacer{flex:1 0 0}
-  .zh-toggle{padding:6px 10px;font-size:11.5px}
-  .thumb{flex-basis:38px;height:38px}
-  .thumbs{min-height:52px}
-  .dl-btn{flex-basis:30px;width:30px;height:30px}
-  /* Full history lives on archive.html. On phones the strip keeps only the
-     stepper, the current date and the index link, so it cannot grow tall. */
   .archivebar .wrap{gap:6px;padding-top:8px;padding-bottom:8px}
   .archivebar .archive-label{display:none}
   .archivebar .recent{display:none}
   .archivebar .all{margin-left:0}
+  .archivebar a,.archivebar .cur{padding:4px 8px;font-size:11px}
 }
+/*ARCHIVE_CSS_END*/
+
+/* Section tabs: a black studio bar with hazard stripes (desktop: sticky top). */
+.jumpbar{position:sticky;top:0;z-index:30;background:var(--ink)}
+.jumpbar:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0 10px,var(--ink) 10px 20px)}
+.jumpbar .wrap{display:flex;align-items:center;gap:10px;height:64px;overflow-x:auto;scrollbar-width:none}
+.jumpbar .wrap::-webkit-scrollbar{display:none}
+.jumpbar a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
+  background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:900;
+  border:2.5px solid #fff;white-space:nowrap;flex:0 0 auto;transition:transform .15s,background .15s}
+.jumpbar a span:not(.zh){font-size:12px;min-width:26px;text-align:center;padding:0 7px;border-radius:999px;
+  background:var(--yellow);color:var(--ink);border:2px solid var(--ink)}
+.jumpbar a.on{background:var(--red);color:#fff;border-color:var(--yellow);transform:rotate(-2deg) scale(1.04)}
+.jumpbar .spacer{flex:1 0 8px}
+.jumpbar .tiny{font-size:12px;font-weight:700;color:var(--yellow);white-space:nowrap;flex:0 0 auto}
+.zh-toggle{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;
+  background:var(--yellow);color:var(--ink);font:inherit;font-size:14px;font-weight:900;
+  border:2.5px solid var(--yellow);cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:transform .15s}
+.zh-toggle.on{background:var(--cyan);border-color:#fff;color:var(--ink)}
+.jumpbar a:focus-visible,.zh-toggle:focus-visible,.dl-btn:focus-visible,.totop:focus-visible{
+  outline:3px solid var(--cyan);outline-offset:2px}
+@media(hover:hover){.jumpbar a:hover,.zh-toggle:hover{transform:translateY(-2px)}
+  .jumpbar a.on:hover{transform:rotate(-2deg) scale(1.06)}}
+
+/* Section titles: skewed caption boards with a sticker counter. */
+.section{padding:46px 0 8px;scroll-margin-top:84px}
+.section-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 24px}
+.section-head h2{margin:0;display:inline-block;padding:8px 22px 9px;font-size:24px;font-weight:900;
+  line-height:1.3;color:#fff;letter-spacing:.02em;background:var(--red);border:3px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);transform:skew(-8deg);text-shadow:2px 2px 0 var(--ink)}
+#hot .section-head h2{background:var(--pink)}
+.section-head .count{display:inline-grid;place-items:center;min-width:66px;height:66px;padding:0 8px;
+  font-size:15px;font-weight:900;color:var(--ink);background:var(--yellow);border:3px solid var(--ink);
+  border-radius:50%;box-shadow:3px 3px 0 var(--ink);transform:rotate(10deg)}
+.section-head .note{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink);background:#fff;
+  border:2px solid var(--ink);padding:5px 12px;border-radius:10px;box-shadow:2px 2px 0 var(--ink)}
+
+/* Cards: thick ink outline and a hard drop shadow, like a quiz-show panel. */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);
+  border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:5px 5px 0 var(--ink);
+  transition:transform .16s ease,box-shadow .16s ease;
+  animation:pop .45s cubic-bezier(.2,1.5,.4,1) backwards}
+.card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.media{position:relative;background:#fff;border-bottom:3px solid var(--ink)}
+.hero{position:relative;aspect-ratio:1/1;overflow:hidden;touch-action:pan-y;
+  background:repeating-linear-gradient(45deg,#fff3c2 0 12px,#fffdf4 12px 24px)}
+.hero img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:transform .4s ease,opacity .25s ease}
+.hero img.ready{opacity:1}
+.hero img.fit-contain{object-fit:contain;background:#fff}
+.hero[data-pos]:after{content:attr(data-pos);position:absolute;right:8px;bottom:8px;z-index:2;display:none;
+  padding:2px 9px;font-size:11px;font-weight:900;color:#fff;background:rgba(20,20,20,.8);border-radius:999px}
+/* A sticker on the photo replaces a corner ribbon: nothing gets clipped, and
+   the label never covers the thumbnail strip underneath. */
+#free .card .media:before{content:"FREE";position:absolute;z-index:3;top:8px;left:8px;padding:2px 9px;
+  font-size:11.5px;font-weight:900;letter-spacing:.14em;color:#fff;background:var(--red);
+  border:2px solid var(--ink);border-radius:6px;transform:rotate(-6deg);
+  box-shadow:2px 2px 0 var(--ink);text-shadow:1px 1px 0 var(--ink);pointer-events:none}
+#partial .card .media:before{content:"部分";position:absolute;z-index:3;top:8px;left:8px;padding:2px 8px;
+  font-size:11.5px;font-weight:900;letter-spacing:.04em;color:var(--ink);background:var(--yellow);
+  border:2px solid var(--ink);border-radius:6px;transform:rotate(-6deg);
+  box-shadow:2px 2px 0 var(--ink);pointer-events:none}
+.thumbs{display:flex;gap:6px;padding:7px;background:var(--paper);min-height:60px}
+.thumb{flex:0 0 46px;height:46px;border-radius:8px;overflow:hidden;cursor:pointer;background:#fff;
+  border:2.5px solid var(--ink);opacity:.5;transition:opacity .2s,transform .2s,box-shadow .2s}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
+.thumb img.ready{opacity:1}
+.thumb.is-active{opacity:1;border-color:var(--red);box-shadow:2px 2px 0 var(--ink)}
+.info{display:flex;flex-direction:column;gap:8px;flex:1;padding:11px 12px 13px}
+.badges{display:flex;flex-wrap:wrap;gap:5px;min-height:20px}
+.badge{font-size:11px;line-height:1.45;padding:1px 8px;border-radius:6px;white-space:nowrap;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;font-weight:800;border:1.5px solid var(--ink)}
+.badge.cat{background:var(--blue);color:#fff}
+.badge.tag{background:#fff;color:var(--ink);border-style:dashed}
+.badge.rank{background:var(--ink);color:var(--yellow);font-weight:900;font-size:12px}
+.badge.ok{background:#d6ffe6;color:#005c35}
+.badge.warn{background:#ffe5bd;color:#7a3c00}
+.badge.day{background:#f2eedf;color:var(--muted);border-color:#bdb59a}
+#hot .card:nth-child(1) .badge.rank{background:linear-gradient(135deg,#fff07a,#e0a400);color:var(--ink)}
+#hot .card:nth-child(2) .badge.rank{background:linear-gradient(135deg,#ffffff,#b4bcc6);color:var(--ink)}
+#hot .card:nth-child(3) .badge.rank{background:linear-gradient(135deg,#ffcf9a,#c46a1c);color:var(--ink)}
+.name{font-size:13.5px;line-height:1.5;font-weight:800;min-height:40px;display:-webkit-box;
+  -webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.priceline{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font-size:15px;font-weight:900;line-height:1.3}
+.price .jpy{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--muted)}
+.card.free .price{color:var(--free)}
+.card.paid .price{color:var(--red)}
+.date{font-size:11px;color:var(--muted);white-space:nowrap}
+.dl-btn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-end;
+  flex:0 0 40px;width:40px;height:40px;border-radius:50%;cursor:pointer;
+  background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.dl-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.dl-btn svg{width:19px;height:19px;display:block;pointer-events:none}
+.dl-menu{position:absolute;z-index:60;min-width:220px;max-width:310px;padding:8px;background:#fff;
+  border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink)}
+.dl-menu a{display:block;padding:9px 11px;border-radius:9px;font-size:12.5px;font-weight:700;
+  line-height:1.45;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.dl-menu a+a{border-top:2px dashed #e2dbc0}
+.dl-menu a:hover{background:var(--yellow)}
+.dl-menu .dl-meta{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--muted)}
+@media(hover:hover){
+  .card:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--ink)}
+  .card:hover .hero img{transform:scale(1.06)}
+  .card:hover .name{color:var(--red)}
+  .thumb:hover{opacity:1;transform:translateY(-2px)}
+  .dl-btn:hover{background:var(--red);color:#fff;transform:translate(-1px,-1px) rotate(-8deg);
+    box-shadow:4px 4px 0 var(--ink)}
+}
+@media(hover:none){.hero[data-pos]:after{display:block}}
+
+/* Partial-free area: caution-tape header, always expanded. */
+#partial{padding-top:36px;scroll-margin-top:84px}
+.partial-box{margin:0 0 4px;background:#fff8ec;border:3px solid var(--ink);border-radius:18px;
+  box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.partial-note{margin:0 0 20px;padding:12px 18px;font-size:14px;font-weight:900;color:var(--ink);line-height:1.6;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,#ffe768 14px 28px);
+  border-bottom:3px solid var(--ink)}
+.partial-box .grid{padding:0 18px 20px}
+.divider{height:0;margin:48px 0 0;border-top:4px dashed rgba(20,20,20,.28)}
+.foot{margin-top:44px;padding:26px 0 44px;color:#ece6d2;font-size:12px;line-height:1.9;
+  background:var(--ink);border-top:6px solid var(--yellow)}
+.foot p{margin:0 0 5px;overflow-wrap:anywhere}
+.totop{position:fixed;right:22px;bottom:24px;z-index:40;width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;padding:0;background:var(--red);color:#fff;border:3px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);cursor:pointer;opacity:0;transform:translateY(16px) scale(.8);
+  pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:22px;height:22px;display:block}
+@keyframes pop{from{opacity:0;transform:scale(.88) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes wobble{0%,100%{transform:rotate(12deg)}50%{transform:rotate(4deg) scale(1.06)}}
+
+/* Phones: tabs move to a thumb-reach bottom bar, the menu becomes a sheet. */
+@media(max-width:760px){
+  .wrap{padding:0 14px}
+  body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .masthead{padding:28px 0 26px}
+  .masthead .wrap{padding-right:14px}
+  .masthead .wrap:after{width:62px;height:62px;font-size:12px;right:10px;top:-14px}
+  .kicker{font-size:10.5px;letter-spacing:.12em;margin-bottom:12px}
+  h1{white-space:normal;text-wrap:balance;max-width:none;padding-right:46px;
+    font-size:clamp(22px,6.6vw,30px);line-height:1.32;
+    text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),
+      0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink),4px 4px 0 var(--red)}
+  .delay-note{font-size:12px;margin-top:16px}
+  .jumpbar{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:50;
+    padding-bottom:env(safe-area-inset-bottom)}
+  .jumpbar:after{top:-7px;bottom:auto}
+  .jumpbar .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;height:auto;
+    padding:8px;overflow:visible}
+  .jumpbar .spacer,.jumpbar .tiny{display:none}
+  .jumpbar a,.zh-toggle{flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:6px 2px;
+    border-radius:12px;font-size:11.5px;line-height:1.2;white-space:normal;text-align:center}
+  .jumpbar a .zh{display:none}
+  .jumpbar a span:not(.zh){font-size:10.5px;padding:0 6px;min-width:0}
+  .jumpbar a.on{transform:translateY(-3px)}
+  .section{padding:30px 0 6px;scroll-margin-top:14px}
+  #partial{scroll-margin-top:14px}
+  .section-head{gap:10px;margin-bottom:16px}
+  .section-head h2{font-size:17px;padding:6px 12px;box-shadow:3px 3px 0 var(--ink)}
+  .section-head .count{min-width:50px;height:50px;font-size:12px}
+  .section-head .note{margin-left:0;width:100%;font-size:11.5px;line-height:1.6}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{border-width:2.5px;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+  .media{border-bottom-width:2.5px}
+  .info{padding:9px 9px 10px;gap:6px}
+  .badge{font-size:10px;padding:1px 6px}
+  .name{font-size:12.5px;min-height:37px}
+  .price{font-size:13px}
+  .thumbs{gap:5px;padding:6px;min-height:50px}
+  .thumb{flex-basis:36px;height:36px;border-width:2px}
+  .dl-btn{flex-basis:42px;width:42px;height:42px}
+  #free .card .media:before,#partial .card .media:before{font-size:10px;top:6px;left:6px;padding:1px 7px}
+  .partial-note{font-size:12.5px;padding:10px 12px;margin-bottom:12px}
+  .partial-box{border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+  .partial-box .grid{padding:0 10px 12px}
+  .dl-menu{position:fixed!important;left:10px!important;right:10px!important;top:auto!important;
+    bottom:calc(86px + env(safe-area-inset-bottom))!important;max-width:none!important;min-width:0;
+    max-height:55vh;overflow:auto;z-index:70}
+  .dl-menu a{padding:13px 12px;font-size:13.5px}
+  .totop{right:14px;bottom:calc(92px + env(safe-area-inset-bottom));width:46px;height:46px}
+  .foot{padding-bottom:26px}
+}
+@media(max-width:380px){
+  .grid{gap:10px}
+  .jumpbar a,.zh-toggle{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+/*THEME_CSS_END*/
 </style></head><body>
 <header class="masthead"><div class="wrap">
   <p class="kicker">BOOTH DAILY · 2026-12-07</p>
@@ -190,7 +285,7 @@ h1{margin:0;font-size:32px;line-height:1.25;letter-spacing:-.02em;font-weight:75
 <nav class="jumpbar"><div class="wrap">
   <a class="on" href="#free"><span class="zh" data-zh="3D 模型">3Dモデル</span> 免费商品 <span>96</span></a>
   <a href="#hot"><span class="zh" data-zh="3D 模型">3Dモデル</span> 收藏前 20 <span>20</span></a>
-  <a href="#partial">部分免费 <span>48</span></a>
+  <a href="#partial">部分免费 <span>49</span></a>
   <span class="spacer"></span>
   <button class="zh-toggle" id="zhToggle" type="button" aria-pressed="false" title="切换商品名与官方标签的中文译文（机器翻译，仅供参考）">译为中文</button>
   <span class="tiny">累计收藏数 · 非官方日榜 · 非两日增量榜</span>
@@ -304,7 +399,7 @@ h1{margin:0;font-size:32px;line-height:1.25;letter-spacing:-.02em;font-weight:75
   <section class="section" id="hot">
     <div class="section-head">
       <h2><span data-zh="3D 模型">3Dモデル</span> · 近两天商品的收藏数前 20（非官方日榜）</h2><span class="count">20 件</span>
-      <span class="note">累计收藏数降序 · 非两日增量榜 · 采集于 2026-12-07 10:53（GMT+8）</span>
+      <span class="note">累计收藏数降序 · 非两日增量榜 · 采集于 2026-12-07 11:38（GMT+8）</span>
     </div>
     <div class="grid">
 <a class="card free" href="https://vondorudoru.booth.pm/items/9306507" target="_blank" rel="noopener" style="animation-delay:0ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/da901550-71d4-404e-8d39-37d8d269c7ac/i/9306507/e931c41c-9653-4f5b-b304-3931c725e91d_base_resized.jpg" alt="【無料 12/7 21:00まで(200円→無料)】ぷろちぇん「かんたん頭身変換つーる」 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/da901550-71d4-404e-8d39-37d8d269c7ac/i/9306507/e931c41c-9653-4f5b-b304-3931c725e91d_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/da901550-71d4-404e-8d39-37d8d269c7ac/i/9306507/e931c41c-9653-4f5b-b304-3931c725e91d_base_resized.jpg" data-alt="【無料 12/7 21:00まで(200円→無料)】ぷろちぇん「かんたん頭身変換つーる」 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/da901550-71d4-404e-8d39-37d8d269c7ac/i/9306507/c8978718-5876-4af3-9605-d9cf1820b4da_base_resized.jpg" data-alt="【無料 12/7 21:00まで(200円→無料)】ぷろちぇん「かんたん頭身変換つーる」 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/da901550-71d4-404e-8d39-37d8d269c7ac/i/9306507/d3d9b636-87fe-476d-a97a-e52735af8bfa_base_resized.jpg" data-alt="【無料 12/7 21:00まで(200円→無料)】ぷろちぇん「かんたん頭身変換つーる」 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge rank">#1</span><span class="badge cat" data-zh="3D 工具・系统">3Dツール・システム</span><span class="badge tag">Unity</span><span class="badge tag">VRChat</span><span class="badge ok">全部变体免费</span><span class="badge day">12-06 发布</span></div><div class="name" title="【無料 12/7 21:00まで(200円→無料)】ぷろちぇん「かんたん頭身変換つーる」" data-zh="[免费至12/7 21:00（200日元→免费）] Prochen“简易头部和身体改造工具”">【無料 12/7 21:00まで(200円→無料)】ぷろちぇん「かんたん頭身変換つーる」</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY</span></div><span class="dl-btn" role="button" tabindex="0" data-url="https://booth.pm/downloadables/10438514?variation_id=15505774" title="前往 BOOTH 下载免费文件；需登录 BOOTH，未领取时可能要先领取 0 元商品" aria-label="快捷下载：【無料 12/7 21:00まで(200円→無料)】ぷろちぇん「かんたん頭身変換つーる」（需登录 BOOTH）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg></span></div></div></a>
@@ -332,22 +427,23 @@ h1{margin:0;font-size:32px;line-height:1.25;letter-spacing:-.02em;font-weight:75
   <div class="divider"></div>
   <section class="section" id="partial">
     <div class="partial-box">
-      <p class="partial-note">部分免费 / 混合定价 48 件（未计入免费商品） · 本页按变体价格结构与名称关键词分组，不是 BOOTH 官方判定</p>
+      <p class="partial-note">部分免费 / 混合定价 49 件（未计入免费商品） · 本页按变体价格结构与名称关键词分组，不是 BOOTH 官方判定</p>
       <div class="grid">
-<a class="card free" href="https://kanariannnnnn.booth.pm/items/9129852" target="_blank" rel="noopener" style="animation-delay:0ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/cb89ce0c-d430-4961-b107-36327c15e8ac_base_resized.jpg" alt="カスミちゃん かわいい表情セット30種類 無料分あり 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/cb89ce0c-d430-4961-b107-36327c15e8ac_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/cb89ce0c-d430-4961-b107-36327c15e8ac_base_resized.jpg" data-alt="カスミちゃん かわいい表情セット30種類 無料分あり 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/faf97a85-0f20-42ba-8d49-04f680b0e1c1_base_resized.jpg" data-alt="カスミちゃん かわいい表情セット30種類 無料分あり 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/a4f4a1d7-7ba4-4977-91de-f75205127b63_base_resized.jpg" data-alt="カスミちゃん かわいい表情セット30種類 無料分あり 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 动作・动画">3Dモーション・アニメーション</span><span class="badge tag" data-zh="霞">カスミ</span><span class="badge tag" data-zh="表情">表情</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：すき フォローお願いします；付费变体：30種類 300" data-zh="小霞可爱表情包 30 种免费版">カスミちゃん かわいい表情セット30種類 無料分あり</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://ailmira.booth.pm/items/9319592" target="_blank" rel="noopener" style="animation-delay:24ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/c13f6329-83e7-4c6a-9832-b0fb82e8a320_base_resized.jpg" alt="【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/c13f6329-83e7-4c6a-9832-b0fb82e8a320_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/c13f6329-83e7-4c6a-9832-b0fb82e8a320_base_resized.jpg" data-alt="【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/8d335905-8eb1-4e39-a471-3e1966f4bc84_base_resized.jpg" data-alt="【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用） 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/e96e2b75-b637-4427-a5c5-dca5e044b0ab_base_resized.jpg" data-alt="【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用） 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 纹理">3Dテクスチャ</span><span class="badge tag" data-zh="赛博">サイバー</span><span class="badge tag" data-zh="纹理">テクスチャ</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：【無料版】3柄（基板・六角の盾・透明ビニール）；付费变体：【製品版】24柄・マテリアル48個＋色を変える窓＋使い方ガイド 500" data-zh="[lilToon] 24种会发光的移动赛博素材（半透明+黑布/通用）">【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://tidygrid.booth.pm/items/9319215" target="_blank" rel="noopener" style="animation-delay:48ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319215/87ef07a9-9f49-4ce0-a45d-1aa246852f79_base_resized.jpg" alt="【無料版あり】MatCap テクスチャ17種（金属・パール・ガラス・トゥーン／lilToon・Poiyomi 対応 512px PNG） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319215/87ef07a9-9f49-4ce0-a45d-1aa246852f79_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319215/87ef07a9-9f49-4ce0-a45d-1aa246852f79_base_resized.jpg" data-alt="【無料版あり】MatCap テクスチャ17種（金属・パール・ガラス・トゥーン／lilToon・Poiyomi 対応 512px PNG） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319215/23926f38-056d-495b-bf1b-8fd30e154c52_base_resized.jpg" data-alt="【無料版あり】MatCap テクスチャ17種（金属・パール・ガラス・トゥーン／lilToon・Poiyomi 対応 512px PNG） 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 纹理">3Dテクスチャ</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版（3種）；付费变体：完全版（17種） 500" data-zh="[提供免费版本] 17 种 MatCap 纹理（金属、珍珠、玻璃、toon/lilToon/Poiyomi 兼容 512px PNG）">【無料版あり】MatCap テクスチャ17種（金属・パール・ガラス・トゥーン／lilToon・Poiyomi 対応 512px PNG）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://tidygrid.booth.pm/items/9319177" target="_blank" rel="noopener" style="animation-delay:72ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/0891dd43-4fff-49a7-b1c8-dbacb45e40d9_base_resized.jpg" alt="【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/0891dd43-4fff-49a7-b1c8-dbacb45e40d9_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/0891dd43-4fff-49a7-b1c8-dbacb45e40d9_base_resized.jpg" data-alt="【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/12f35d4a-b3eb-4405-8235-42c8f804e2d3_base_resized.jpg" data-alt="【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG） 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/f219cd3d-d302-4ba0-b6f8-d319e4b66ae4_base_resized.jpg" data-alt="【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG） 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 纹理">3Dテクスチャ</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版（3種）；付费变体：完全版（12種） 500" data-zh="[提供免费版本] 12种日本无缝纹理（麻叶、蓝色海浪、方格图案、景泰蓝、龟甲、箭头图案/1024px PNG）">【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://watarunrun.booth.pm/items/9319000" target="_blank" rel="noopener" style="animation-delay:96ms"><div class="media"><div class="hero"><img class="hero-img fit-contain" data-src="https://booth.pximg.net/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/a642adbc-490a-4415-ba57-2cf7b6f7564a_base_resized.jpg" alt="鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/a642adbc-490a-4415-ba57-2cf7b6f7564a_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/a642adbc-490a-4415-ba57-2cf7b6f7564a_base_resized.jpg" data-alt="鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき 插图 1" data-fit="contain" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/dbe69f18-a7d1-4d61-81eb-8eecbac9a843_base_resized.jpg" data-alt="鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき 插图 2" data-fit="contain" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/33cd202b-82e0-4c21-bf74-0c9da8373520_base_resized.jpg" data-alt="鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき 插图 3" data-fit="contain" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 环境・世界">3D環境・ワールド</span><span class="badge tag">本</span><span class="badge tag">中世</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版：鎖付きの書見台1台・本を開ける・座る所2（非商用）；付费变体：標準版：図書室の部屋・書見台16台・席17・昼と夕（発売記念価格・2週間） 1200、一式：夜・階段の入口・小物・Quest向けPrefab・Blenderデータつき（発売記念価格・2週間） 2000" data-zh="在15世纪英国一所学校图书馆的讲台上打开并阅读一本被锁住的书《风》世界素材【VRChat】窗光、静坐、包含历史信息">鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://yuzukikaku.booth.pm/items/9318606" target="_blank" rel="noopener" style="animation-delay:120ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/8b55b46b-e30d-4a42-97ba-844efd881bbb_base_resized.jpg" alt="PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/8b55b46b-e30d-4a42-97ba-844efd881bbb_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/8b55b46b-e30d-4a42-97ba-844efd881bbb_base_resized.jpg" data-alt="PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/57b03513-63d4-4480-b84e-5de6c28ca626_base_resized.jpg" data-alt="PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応） 插图 2" data-fit="contain" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/918ba67a-0803-45c9-a5aa-46c9d3e7bbd4_base_resized.jpg" data-alt="PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応） 插图 3" data-fit="contain" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 小道具">3D小道具</span><span class="badge tag" data-zh="恐怖">ホラー</span><span class="badge tag" data-zh="和风">和風</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料お試し版（5点：家の墓石・五輪塔・手桶と柄杓・彼岸花・線香立て）；付费变体：本体（45点・仕掛け付き・Godot 4 デモ・Unity パッケージ） 450" data-zh="PS1风格日本恐怖3D配件第5卷“寺庙和墓地”|墓碑、奥林匹克塔、寺庙钟、木鱼、棺材 45 件（兼容 Unity/Godot 4）">PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://yuzukikaku.booth.pm/items/9318597" target="_blank" rel="noopener" style="animation-delay:144ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/f0fbe281-c99c-4f7e-aaae-814a1a580312_base_resized.jpg" alt="PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/f0fbe281-c99c-4f7e-aaae-814a1a580312_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/f0fbe281-c99c-4f7e-aaae-814a1a580312_base_resized.jpg" data-alt="PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/077a5ce8-9e42-4fcb-815e-bfc03af22e9a_base_resized.jpg" data-alt="PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応） 插图 2" data-fit="contain" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/a7108741-f71e-49dd-92ba-0fdec8ed746a_base_resized.jpg" data-alt="PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応） 插图 3" data-fit="contain" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 环境・世界">3D環境・ワールド</span><span class="badge tag" data-zh="恐怖">ホラー</span><span class="badge tag" data-zh="天空">空</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料お試し版（霞む赤い日・霧の月夜と時刻のスクリプト）；付费变体：本体（20枚・時刻で移る仕組み・Godot 4 デモ・Unity パッケージ） 750" data-zh="PS1风格日式恐怖天空Vol.2 | 20片随时间变化的天空，日晕，白彩虹，狐狸新娘，红色空气天空盒（Unity/Godot 4兼容）">PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://horicraft.booth.pm/items/9317670" target="_blank" rel="noopener" style="animation-delay:168ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/b9d09704-4635-43ba-9733-3548e566988d_base_resized.jpg" alt="【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/b9d09704-4635-43ba-9733-3548e566988d_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/b9d09704-4635-43ba-9733-3548e566988d_base_resized.jpg" data-alt="【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/03af1530-70c9-4d80-962a-ea9955f74e6a_base_resized.jpg" data-alt="【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/d9ee783c-1e45-4539-b215-00d582afdb4d_base_resized.jpg" data-alt="【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 工具・系统">3Dツール・システム</span><span class="badge tag">Unity</span><span class="badge tag">VRChat</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版（全機能使用可能・VPM導入ガイド）；付费变体：保存枠拡張コード（保存枠の上限を無制限に拡張できます。） 500" data-zh="【免费】“Katachia”脸部修饰/比对/拍照工具|形状键调整[VRChat / Unity / Beta版]">【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://saitogo.booth.pm/items/9282284" target="_blank" rel="noopener" style="animation-delay:192ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/4ea002e7-a6ae-4fa8-9c03-b5bdce9627c8/i/9282284/0503d95f-5533-4ef1-a7aa-35589e160e80_base_resized.jpg" alt="とぴっくボード - ランダム話題決めギミック【全アバター対応・簡単セットアップ】 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/4ea002e7-a6ae-4fa8-9c03-b5bdce9627c8/i/9282284/0503d95f-5533-4ef1-a7aa-35589e160e80_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/4ea002e7-a6ae-4fa8-9c03-b5bdce9627c8/i/9282284/0503d95f-5533-4ef1-a7aa-35589e160e80_base_resized.jpg" data-alt="とぴっくボード - ランダム話題決めギミック【全アバター対応・簡単セットアップ】 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4ea002e7-a6ae-4fa8-9c03-b5bdce9627c8/i/9282284/bb769252-8917-43aa-bfe1-81bb202023e9_base_resized.jpg" data-alt="とぴっくボード - ランダム話題決めギミック【全アバター対応・簡単セットアップ】 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 小道具">3D小道具</span><span class="badge tag" data-zh="主题">お題</span><span class="badge tag">黒板</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版 (1色のみ)；付费变体：拡張版 (無料版+追加15色) 300" data-zh="主题板 - 随机主题选择噱头[兼容所有头像/轻松设置]">とぴっくボード - ランダム話題決めギミック【全アバター対応・簡単セットアップ】</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://ta3d-bg.booth.pm/items/9318042" target="_blank" rel="noopener" style="animation-delay:216ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/6cecc613-a6e2-4e5f-9e28-7948eaabba6a_base_resized.jpg" alt="刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/6cecc613-a6e2-4e5f-9e28-7948eaabba6a_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/6cecc613-a6e2-4e5f-9e28-7948eaabba6a_base_resized.jpg" data-alt="刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/556eb713-928f-4415-a973-265bdefa9134_base_resized.jpg" data-alt="刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/94904b86-1df1-4192-9cac-c92c90fb1fa5_base_resized.jpg" data-alt="刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 饰品">3D装飾品</span><span class="badge tag" data-zh="蝴蝶结">リボン</span><span class="badge tag" data-zh="心">ハート</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版｜アイボリー；付费变体：有料版｜全12色 150" data-zh="刺绣蕾丝格纹心形丝带【3D配件/免费版】">刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://assisst.booth.pm/items/9315245" target="_blank" rel="noopener" style="animation-delay:240ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/4e53d929-d5d3-402a-9384-4f65fda3badd_base_resized.jpg" alt="【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/4e53d929-d5d3-402a-9384-4f65fda3badd_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/4e53d929-d5d3-402a-9384-4f65fda3badd_base_resized.jpg" data-alt="【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/9178ee7e-2cab-4d87-90a6-57dee15c8b85_base_resized.jpg" data-alt="【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚） 插图 2" data-fit="contain" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/f138c549-31e5-4ff6-bafa-cd9f884b7c52_base_resized.jpg" data-alt="【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚） 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 小道具">3D小道具</span><span class="badge tag" data-zh="室内装饰">インテリア</span><span class="badge tag">Unity</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：利用規約（VN3）；付费变体：本体セット v1.0.0 500" data-zh="[假定用于 VRChat/兼容 Poly-Atlas] 软木板和麻绳照片展示套装（9 张/12 张）">【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://criticalgames.booth.pm/items/8643572" target="_blank" rel="noopener" style="animation-delay:264ms"><div class="media"><div class="hero"><img class="hero-img fit-contain" data-src="https://booth.pximg.net/f126f57b-dbe7-4a6c-a3f4-b13d03667f94/i/8643572/7d902bd4-20fe-4731-9410-3053d6e88984_base_resized.jpg" alt="[VRChat]アバターギミック　花火DokaDokaギミック 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/f126f57b-dbe7-4a6c-a3f4-b13d03667f94/i/8643572/7d902bd4-20fe-4731-9410-3053d6e88984_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/f126f57b-dbe7-4a6c-a3f4-b13d03667f94/i/8643572/7d902bd4-20fe-4731-9410-3053d6e88984_base_resized.jpg" data-alt="[VRChat]アバターギミック　花火DokaDokaギミック 插图 1" data-fit="contain" title="查看第 1 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 小道具">3D小道具</span><span class="badge tag">銃</span><span class="badge tag">3DCG</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：説明書のみ；付费变体：商品本体 500" data-zh="[VRChat] 头像花样 烟花 DokaDoka 花样">[VRChat]アバターギミック　花火DokaDokaギミック</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://mustarlabs.booth.pm/items/9317309" target="_blank" rel="noopener" style="animation-delay:288ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/aa795ff0-b5b2-46b7-84af-fef7cc2cc4d1_base_resized.jpg" alt="りりか フェイストラッキング / Ririka Face Tracking 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/aa795ff0-b5b2-46b7-84af-fef7cc2cc4d1_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/aa795ff0-b5b2-46b7-84af-fef7cc2cc4d1_base_resized.jpg" data-alt="りりか フェイストラッキング / Ririka Face Tracking 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/1bb0be59-ac6a-44d1-9c79-3f3e5913bcf0_base_resized.jpg" data-alt="りりか フェイストラッキング / Ririka Face Tracking 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/e47580b3-4a84-41f1-b6b8-3a2316a13ac9_base_resized.jpg" data-alt="りりか フェイストラッキング / Ririka Face Tracking 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 动作・动画">3Dモーション・アニメーション</span><span class="badge tag">VRChat</span><span class="badge tag">FaceTracking</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：仕様・プレビュー・注意点 無料 / Specs, previews and notes, free；付费变体：フェイストラッキング アドオン / Face Tracking Add-on / りりか/Ririka 3700" data-zh="Ririka 面部追踪 / Ririka 面部追踪">りりか フェイストラッキング / Ririka Face Tracking</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
-<a class="card free" href="https://cafe15.booth.pm/items/9225430" target="_blank" rel="noopener" style="animation-delay:312ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/c0dd5813-7e93-4bc7-a41e-976e97202afb_base_resized.jpg" alt="☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/c0dd5813-7e93-4bc7-a41e-976e97202afb_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/c0dd5813-7e93-4bc7-a41e-976e97202afb_base_resized.jpg" data-alt="☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/3cb8c93b-c0f9-4ce3-8eb2-d0a8fd78a18d_base_resized.jpg" data-alt="☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/aab28996-b159-48d8-a9cc-f24455ad8a48_base_resized.jpg" data-alt="☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 饰品">3D装飾品</span><span class="badge tag" data-zh="可商用">商用可</span><span class="badge tag" data-zh="可商用">商用可能</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-06 发布</span></div><div class="name" title="免费变体：FREE4；付费变体：POSE Set50（ ¥500→¥400 ） 400" data-zh="☕【免费】50种摄影POSE套装《限时促销》〘♡Wolfram♡〙">☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://xfcs.booth.pm/items/9319427" target="_blank" rel="noopener" style="animation-delay:0ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/d4df66a7-f649-42f5-963f-62fd4810a314/i/9319427/8f30e85c-4deb-40db-be3f-bda2cfd7a9da_base_resized.jpg" alt="SII Face Tracking Preset for Hai&#x27;s FaceTra Shape Creator 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/d4df66a7-f649-42f5-963f-62fd4810a314/i/9319427/8f30e85c-4deb-40db-be3f-bda2cfd7a9da_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/d4df66a7-f649-42f5-963f-62fd4810a314/i/9319427/8f30e85c-4deb-40db-be3f-bda2cfd7a9da_base_resized.jpg" data-alt="SII Face Tracking Preset for Hai&#x27;s FaceTra Shape Creator 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 动作・动画">3Dモーション・アニメーション</span><span class="badge tag">顔</span><span class="badge tag">VRChat</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：導入マニュアル；付费变体：SII Face Tracking Preset 800">SII Face Tracking Preset for Hai&#x27;s FaceTra Shape Creator</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://kanariannnnnn.booth.pm/items/9129852" target="_blank" rel="noopener" style="animation-delay:24ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/cb89ce0c-d430-4961-b107-36327c15e8ac_base_resized.jpg" alt="カスミちゃん かわいい表情セット30種類 無料分あり 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/cb89ce0c-d430-4961-b107-36327c15e8ac_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/cb89ce0c-d430-4961-b107-36327c15e8ac_base_resized.jpg" data-alt="カスミちゃん かわいい表情セット30種類 無料分あり 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/faf97a85-0f20-42ba-8d49-04f680b0e1c1_base_resized.jpg" data-alt="カスミちゃん かわいい表情セット30種類 無料分あり 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/09bceea5-80d4-4a02-b59d-6fda30e23d34/i/9129852/a4f4a1d7-7ba4-4977-91de-f75205127b63_base_resized.jpg" data-alt="カスミちゃん かわいい表情セット30種類 無料分あり 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 动作・动画">3Dモーション・アニメーション</span><span class="badge tag" data-zh="霞">カスミ</span><span class="badge tag" data-zh="表情">表情</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：すき フォローお願いします；付费变体：30種類 300" data-zh="小霞可爱表情包 30 种免费版">カスミちゃん かわいい表情セット30種類 無料分あり</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://ailmira.booth.pm/items/9319592" target="_blank" rel="noopener" style="animation-delay:48ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/c13f6329-83e7-4c6a-9832-b0fb82e8a320_base_resized.jpg" alt="【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/c13f6329-83e7-4c6a-9832-b0fb82e8a320_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/c13f6329-83e7-4c6a-9832-b0fb82e8a320_base_resized.jpg" data-alt="【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/8d335905-8eb1-4e39-a471-3e1966f4bc84_base_resized.jpg" data-alt="【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用） 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/b0fc3f28-fe8f-4638-b35d-edf59d6cee18/i/9319592/e96e2b75-b637-4427-a5c5-dca5e044b0ab_base_resized.jpg" data-alt="【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用） 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 纹理">3Dテクスチャ</span><span class="badge tag" data-zh="赛博">サイバー</span><span class="badge tag" data-zh="纹理">テクスチャ</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：【無料版】3柄（基板・六角の盾・透明ビニール）；付费变体：【製品版】24柄・マテリアル48個＋色を変える窓＋使い方ガイド 500" data-zh="[lilToon] 24种会发光的移动赛博素材（半透明+黑布/通用）">【lilToon】透けて光る動くサイバーマテリアル24種（半透明＋黒い布・汎用）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://tidygrid.booth.pm/items/9319215" target="_blank" rel="noopener" style="animation-delay:72ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319215/87ef07a9-9f49-4ce0-a45d-1aa246852f79_base_resized.jpg" alt="【無料版あり】MatCap テクスチャ17種（金属・パール・ガラス・トゥーン／lilToon・Poiyomi 対応 512px PNG） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319215/87ef07a9-9f49-4ce0-a45d-1aa246852f79_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319215/87ef07a9-9f49-4ce0-a45d-1aa246852f79_base_resized.jpg" data-alt="【無料版あり】MatCap テクスチャ17種（金属・パール・ガラス・トゥーン／lilToon・Poiyomi 対応 512px PNG） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319215/23926f38-056d-495b-bf1b-8fd30e154c52_base_resized.jpg" data-alt="【無料版あり】MatCap テクスチャ17種（金属・パール・ガラス・トゥーン／lilToon・Poiyomi 対応 512px PNG） 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 纹理">3Dテクスチャ</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版（3種）；付费变体：完全版（17種） 500" data-zh="[提供免费版本] 17 种 MatCap 纹理（金属、珍珠、玻璃、toon/lilToon/Poiyomi 兼容 512px PNG）">【無料版あり】MatCap テクスチャ17種（金属・パール・ガラス・トゥーン／lilToon・Poiyomi 対応 512px PNG）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://tidygrid.booth.pm/items/9319177" target="_blank" rel="noopener" style="animation-delay:96ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/0891dd43-4fff-49a7-b1c8-dbacb45e40d9_base_resized.jpg" alt="【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/0891dd43-4fff-49a7-b1c8-dbacb45e40d9_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/0891dd43-4fff-49a7-b1c8-dbacb45e40d9_base_resized.jpg" data-alt="【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/12f35d4a-b3eb-4405-8235-42c8f804e2d3_base_resized.jpg" data-alt="【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG） 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/3e0b771f-c826-4fbb-a7c7-f798c0a96edf/i/9319177/f219cd3d-d302-4ba0-b6f8-d319e4b66ae4_base_resized.jpg" data-alt="【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG） 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 纹理">3Dテクスチャ</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版（3種）；付费变体：完全版（12種） 500" data-zh="[提供免费版本] 12种日本无缝纹理（麻叶、蓝色海浪、方格图案、景泰蓝、龟甲、箭头图案/1024px PNG）">【無料版あり】和柄シームレステクスチャ12種（麻の葉・青海波・市松・七宝・亀甲・矢絣／1024px PNG）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://watarunrun.booth.pm/items/9319000" target="_blank" rel="noopener" style="animation-delay:120ms"><div class="media"><div class="hero"><img class="hero-img fit-contain" data-src="https://booth.pximg.net/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/a642adbc-490a-4415-ba57-2cf7b6f7564a_base_resized.jpg" alt="鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/a642adbc-490a-4415-ba57-2cf7b6f7564a_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/a642adbc-490a-4415-ba57-2cf7b6f7564a_base_resized.jpg" data-alt="鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき 插图 1" data-fit="contain" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/dbe69f18-a7d1-4d61-81eb-8eecbac9a843_base_resized.jpg" data-alt="鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき 插图 2" data-fit="contain" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/ed2c2b9e-d8c2-4375-87a4-259a0e8a8702/i/9319000/33cd202b-82e0-4c21-bf74-0c9da8373520_base_resized.jpg" data-alt="鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき 插图 3" data-fit="contain" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 环境・世界">3D環境・ワールド</span><span class="badge tag">本</span><span class="badge tag">中世</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版：鎖付きの書見台1台・本を開ける・座る所2（非商用）；付费变体：標準版：図書室の部屋・書見台16台・席17・昼と夕（発売記念価格・2週間） 1200、一式：夜・階段の入口・小物・Quest向けPrefab・Blenderデータつき（発売記念価格・2週間） 2000" data-zh="在15世纪英国一所学校图书馆的讲台上打开并阅读一本被锁住的书《风》世界素材【VRChat】窗光、静坐、包含历史信息">鎖でつながれた本を書見台で開いて読む 15世紀イングランドの学寮図書室“風” ワールド素材【VRChat】窓の光・座れる・考証つき</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://yuzukikaku.booth.pm/items/9318606" target="_blank" rel="noopener" style="animation-delay:144ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/8b55b46b-e30d-4a42-97ba-844efd881bbb_base_resized.jpg" alt="PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/8b55b46b-e30d-4a42-97ba-844efd881bbb_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/8b55b46b-e30d-4a42-97ba-844efd881bbb_base_resized.jpg" data-alt="PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/57b03513-63d4-4480-b84e-5de6c28ca626_base_resized.jpg" data-alt="PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応） 插图 2" data-fit="contain" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318606/918ba67a-0803-45c9-a5aa-46c9d3e7bbd4_base_resized.jpg" data-alt="PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応） 插图 3" data-fit="contain" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 小道具">3D小道具</span><span class="badge tag" data-zh="恐怖">ホラー</span><span class="badge tag" data-zh="和风">和風</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料お試し版（5点：家の墓石・五輪塔・手桶と柄杓・彼岸花・線香立て）；付费变体：本体（45点・仕掛け付き・Godot 4 デモ・Unity パッケージ） 450" data-zh="PS1风格日本恐怖3D配件第5卷“寺庙和墓地”|墓碑、奥林匹克塔、寺庙钟、木鱼、棺材 45 件（兼容 Unity/Godot 4）">PS1風 和風ホラー 3D小物 Vol.5「寺と墓地」｜墓石・五輪塔・梵鐘・木魚・棺桶 45点（Unity・Godot 4 対応）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://yuzukikaku.booth.pm/items/9318597" target="_blank" rel="noopener" style="animation-delay:168ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/f0fbe281-c99c-4f7e-aaae-814a1a580312_base_resized.jpg" alt="PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/f0fbe281-c99c-4f7e-aaae-814a1a580312_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/f0fbe281-c99c-4f7e-aaae-814a1a580312_base_resized.jpg" data-alt="PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/077a5ce8-9e42-4fcb-815e-bfc03af22e9a_base_resized.jpg" data-alt="PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応） 插图 2" data-fit="contain" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/a5ad14d3-ded1-4018-84b1-76931706644a/i/9318597/a7108741-f71e-49dd-92ba-0fdec8ed746a_base_resized.jpg" data-alt="PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応） 插图 3" data-fit="contain" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 环境・世界">3D環境・ワールド</span><span class="badge tag" data-zh="恐怖">ホラー</span><span class="badge tag" data-zh="天空">空</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料お試し版（霞む赤い日・霧の月夜と時刻のスクリプト）；付费变体：本体（20枚・時刻で移る仕組み・Godot 4 デモ・Unity パッケージ） 750" data-zh="PS1风格日式恐怖天空Vol.2 | 20片随时间变化的天空，日晕，白彩虹，狐狸新娘，红色空气天空盒（Unity/Godot 4兼容）">PS1風 和風ホラー 空 Vol.2｜時刻で移る空 20枚・日暈・白虹・狐の嫁入り・赤気のスカイボックス（Unity・Godot 4 対応）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://horicraft.booth.pm/items/9317670" target="_blank" rel="noopener" style="animation-delay:192ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/b9d09704-4635-43ba-9733-3548e566988d_base_resized.jpg" alt="【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/b9d09704-4635-43ba-9733-3548e566988d_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/b9d09704-4635-43ba-9733-3548e566988d_base_resized.jpg" data-alt="【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/03af1530-70c9-4d80-962a-ea9955f74e6a_base_resized.jpg" data-alt="【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/ab29aeae-4381-4a31-b05f-eae81597c7ee/i/9317670/d9ee783c-1e45-4539-b215-00d582afdb4d_base_resized.jpg" data-alt="【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 工具・系统">3Dツール・システム</span><span class="badge tag">Unity</span><span class="badge tag">VRChat</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版（全機能使用可能・VPM導入ガイド）；付费变体：保存枠拡張コード（保存枠の上限を無制限に拡張できます。） 500" data-zh="【免费】“Katachia”脸部修饰/比对/拍照工具|形状键调整[VRChat / Unity / Beta版]">【無料】『Katachia』（カタチア）顔改変・比較・撮影ツール｜シェイプキー調整【VRChat / Unity / β版】</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://saitogo.booth.pm/items/9282284" target="_blank" rel="noopener" style="animation-delay:216ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/4ea002e7-a6ae-4fa8-9c03-b5bdce9627c8/i/9282284/0503d95f-5533-4ef1-a7aa-35589e160e80_base_resized.jpg" alt="とぴっくボード - ランダム話題決めギミック【全アバター対応・簡単セットアップ】 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/4ea002e7-a6ae-4fa8-9c03-b5bdce9627c8/i/9282284/0503d95f-5533-4ef1-a7aa-35589e160e80_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/4ea002e7-a6ae-4fa8-9c03-b5bdce9627c8/i/9282284/0503d95f-5533-4ef1-a7aa-35589e160e80_base_resized.jpg" data-alt="とぴっくボード - ランダム話題決めギミック【全アバター対応・簡単セットアップ】 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4ea002e7-a6ae-4fa8-9c03-b5bdce9627c8/i/9282284/bb769252-8917-43aa-bfe1-81bb202023e9_base_resized.jpg" data-alt="とぴっくボード - ランダム話題決めギミック【全アバター対応・簡単セットアップ】 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 小道具">3D小道具</span><span class="badge tag" data-zh="主题">お題</span><span class="badge tag">黒板</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版 (1色のみ)；付费变体：拡張版 (無料版+追加15色) 300" data-zh="主题板 - 随机主题选择噱头[兼容所有头像/轻松设置]">とぴっくボード - ランダム話題決めギミック【全アバター対応・簡単セットアップ】</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://ta3d-bg.booth.pm/items/9318042" target="_blank" rel="noopener" style="animation-delay:240ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/6cecc613-a6e2-4e5f-9e28-7948eaabba6a_base_resized.jpg" alt="刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/6cecc613-a6e2-4e5f-9e28-7948eaabba6a_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/6cecc613-a6e2-4e5f-9e28-7948eaabba6a_base_resized.jpg" data-alt="刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/556eb713-928f-4415-a973-265bdefa9134_base_resized.jpg" data-alt="刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/6a3f20c3-fe4d-464b-a56b-38cc85ffa335/i/9318042/94904b86-1df1-4192-9cac-c92c90fb1fa5_base_resized.jpg" data-alt="刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 饰品">3D装飾品</span><span class="badge tag" data-zh="蝴蝶结">リボン</span><span class="badge tag" data-zh="心">ハート</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：無料版｜アイボリー；付费变体：有料版｜全12色 150" data-zh="刺绣蕾丝格纹心形丝带【3D配件/免费版】">刺繍レースのギンガムハートリボン【3Dアクセサリー／無料版あり】</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://assisst.booth.pm/items/9315245" target="_blank" rel="noopener" style="animation-delay:264ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/4e53d929-d5d3-402a-9384-4f65fda3badd_base_resized.jpg" alt="【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚） 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/4e53d929-d5d3-402a-9384-4f65fda3badd_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/4e53d929-d5d3-402a-9384-4f65fda3badd_base_resized.jpg" data-alt="【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚） 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/9178ee7e-2cab-4d87-90a6-57dee15c8b85_base_resized.jpg" data-alt="【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚） 插图 2" data-fit="contain" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4cf1a8dc-c392-41a8-9ef0-197b390befa3/i/9315245/f138c549-31e5-4ff6-bafa-cd9f884b7c52_base_resized.jpg" data-alt="【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚） 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 小道具">3D小道具</span><span class="badge tag" data-zh="室内装饰">インテリア</span><span class="badge tag">Unity</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：利用規約（VN3）；付费变体：本体セット v1.0.0 500" data-zh="[假定用于 VRChat/兼容 Poly-Atlas] 软木板和麻绳照片展示套装（9 张/12 张）">【VRChat想定・Poly-Atlas対応】コルクボード＆麻紐フォトディスプレイセット（写真9枚／12枚）</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://criticalgames.booth.pm/items/8643572" target="_blank" rel="noopener" style="animation-delay:288ms"><div class="media"><div class="hero"><img class="hero-img fit-contain" data-src="https://booth.pximg.net/f126f57b-dbe7-4a6c-a3f4-b13d03667f94/i/8643572/7d902bd4-20fe-4731-9410-3053d6e88984_base_resized.jpg" alt="[VRChat]アバターギミック　花火DokaDokaギミック 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/f126f57b-dbe7-4a6c-a3f4-b13d03667f94/i/8643572/7d902bd4-20fe-4731-9410-3053d6e88984_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/f126f57b-dbe7-4a6c-a3f4-b13d03667f94/i/8643572/7d902bd4-20fe-4731-9410-3053d6e88984_base_resized.jpg" data-alt="[VRChat]アバターギミック　花火DokaDokaギミック 插图 1" data-fit="contain" title="查看第 1 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 小道具">3D小道具</span><span class="badge tag">銃</span><span class="badge tag">3DCG</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：説明書のみ；付费变体：商品本体 500" data-zh="[VRChat] 头像花样 烟花 DokaDoka 花样">[VRChat]アバターギミック　花火DokaDokaギミック</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://mustarlabs.booth.pm/items/9317309" target="_blank" rel="noopener" style="animation-delay:312ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/aa795ff0-b5b2-46b7-84af-fef7cc2cc4d1_base_resized.jpg" alt="りりか フェイストラッキング / Ririka Face Tracking 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/aa795ff0-b5b2-46b7-84af-fef7cc2cc4d1_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/aa795ff0-b5b2-46b7-84af-fef7cc2cc4d1_base_resized.jpg" data-alt="りりか フェイストラッキング / Ririka Face Tracking 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/1bb0be59-ac6a-44d1-9c79-3f3e5913bcf0_base_resized.jpg" data-alt="りりか フェイストラッキング / Ririka Face Tracking 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/737fdbf9-24e4-42d0-9229-29579bf8b9ac/i/9317309/e47580b3-4a84-41f1-b6b8-3a2316a13ac9_base_resized.jpg" data-alt="りりか フェイストラッキング / Ririka Face Tracking 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 动作・动画">3Dモーション・アニメーション</span><span class="badge tag">VRChat</span><span class="badge tag">FaceTracking</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-07 发布</span></div><div class="name" title="免费变体：仕様・プレビュー・注意点 無料 / Specs, previews and notes, free；付费变体：フェイストラッキング アドオン / Face Tracking Add-on / りりか/Ririka 3700" data-zh="Ririka 面部追踪 / Ririka 面部追踪">りりか フェイストラッキング / Ririka Face Tracking</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
+<a class="card free" href="https://cafe15.booth.pm/items/9225430" target="_blank" rel="noopener" style="animation-delay:336ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/c0dd5813-7e93-4bc7-a41e-976e97202afb_base_resized.jpg" alt="☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/c0dd5813-7e93-4bc7-a41e-976e97202afb_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/c0dd5813-7e93-4bc7-a41e-976e97202afb_base_resized.jpg" data-alt="☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/3cb8c93b-c0f9-4ce3-8eb2-d0a8fd78a18d_base_resized.jpg" data-alt="☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/4d3a6eb5-e9ce-45a6-b102-00ef3429b604/i/9225430/aab28996-b159-48d8-a9cc-f24455ad8a48_base_resized.jpg" data-alt="☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 饰品">3D装飾品</span><span class="badge tag" data-zh="可商用">商用可</span><span class="badge tag" data-zh="可商用">商用可能</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-06 发布</span></div><div class="name" title="免费变体：FREE4；付费变体：POSE Set50（ ¥500→¥400 ） 400" data-zh="☕【免费】50种摄影POSE套装《限时促销》〘♡Wolfram♡〙">☕【FREE】撮影向けPOSE Set 50種《 期間限定SALE 》〘 ♡Wolfram♡ 〙</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
 <a class="card free" href="https://chimo-pantry.booth.pm/items/9317002" target="_blank" rel="noopener" style="animation-delay:336ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/e50deedc-9aa9-46d6-82df-e9a5a3af1971/i/9317002/067825ed-b17e-4af4-bcab-226f63885d38_base_resized.jpg" alt="VRC World History｜VRChat 訪問ワールド履歴ビューア 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/e50deedc-9aa9-46d6-82df-e9a5a3af1971/i/9317002/067825ed-b17e-4af4-bcab-226f63885d38_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/e50deedc-9aa9-46d6-82df-e9a5a3af1971/i/9317002/067825ed-b17e-4af4-bcab-226f63885d38_base_resized.jpg" data-alt="VRC World History｜VRChat 訪問ワールド履歴ビューア 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/e50deedc-9aa9-46d6-82df-e9a5a3af1971/i/9317002/0e05a802-4c52-4798-a8df-81b13d128022_base_resized.jpg" data-alt="VRC World History｜VRChat 訪問ワールド履歴ビューア 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/e50deedc-9aa9-46d6-82df-e9a5a3af1971/i/9317002/613cf51d-9c98-4606-a378-fae55d938046_base_resized.jpg" data-alt="VRC World History｜VRChat 訪問ワールド履歴ビューア 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 工具・系统">3Dツール・システム</span><span class="badge tag" data-zh="工具">ツール</span><span class="badge tag" data-zh="世界">ワールド</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-06 发布</span></div><div class="name" title="免费变体：Free；付费变体：おやつ代（Freeと同じです） 300" data-zh="VRC世界历史｜VRChat访问世界历史浏览器">VRC World History｜VRChat 訪問ワールド履歴ビューア</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
 <a class="card free" href="https://ryokufu.booth.pm/items/9316227" target="_blank" rel="noopener" style="animation-delay:336ms"><div class="media"><div class="hero"><img class="hero-img fit-contain" data-src="https://booth.pximg.net/8d4c84b1-ec76-4ce2-9c8e-ecd864dd3b03/i/9316227/483642f5-20fd-4bc7-9b15-f477fc352d79_base_resized.jpg" alt="ポヨミナ用ファーシェーダー用データ【liltoon】 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/8d4c84b1-ec76-4ce2-9c8e-ecd864dd3b03/i/9316227/483642f5-20fd-4bc7-9b15-f477fc352d79_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/8d4c84b1-ec76-4ce2-9c8e-ecd864dd3b03/i/9316227/483642f5-20fd-4bc7-9b15-f477fc352d79_base_resized.jpg" data-alt="ポヨミナ用ファーシェーダー用データ【liltoon】 插图 1" data-fit="contain" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/8d4c84b1-ec76-4ce2-9c8e-ecd864dd3b03/i/9316227/11df19b7-61b0-4759-b6f2-11610abec849_base_resized.jpg" data-alt="ポヨミナ用ファーシェーダー用データ【liltoon】 插图 2" data-fit="contain" title="查看第 2 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 纹理">3Dテクスチャ</span><span class="badge tag">獣人</span><span class="badge tag" data-zh="女性化疗">メスケモ</span><span class="badge warn">部分免费 · 需核对变体</span><span class="badge day">12-06 发布</span></div><div class="name" title="免费变体：通常版；付费变体：マテリアル版 100" data-zh="Poyomina 的毛皮着色器数据 [liltoon]">ポヨミナ用ファーシェーダー用データ【liltoon】</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
 <a class="card free" href="https://astrino.booth.pm/items/9316232" target="_blank" rel="noopener" style="animation-delay:336ms"><div class="media"><div class="hero"><img class="hero-img fit-cover" data-src="https://booth.pximg.net/5f4fa759-1a9d-48f8-a79c-48e91f3b739a/i/9316232/fce9b284-4f40-42cf-b972-b6db661c05b6_base_resized.jpg" alt="【VRChatワールドギミック】焚き火＋焼けるマシュマロ串｜無料版あり 插图 1" data-fb="https://booth.pximg.net/c/300x300_a2_g5/5f4fa759-1a9d-48f8-a79c-48e91f3b739a/i/9316232/fce9b284-4f40-42cf-b972-b6db661c05b6_base_resized.jpg"></div><div class="thumbs"><span class="thumb is-active" data-src="https://booth.pximg.net/5f4fa759-1a9d-48f8-a79c-48e91f3b739a/i/9316232/fce9b284-4f40-42cf-b972-b6db661c05b6_base_resized.jpg" data-alt="【VRChatワールドギミック】焚き火＋焼けるマシュマロ串｜無料版あり 插图 1" data-fit="cover" title="查看第 1 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/5f4fa759-1a9d-48f8-a79c-48e91f3b739a/i/9316232/e65af708-0a19-4db8-85d5-ab55a389694b_base_resized.jpg" data-alt="【VRChatワールドギミック】焚き火＋焼けるマシュマロ串｜無料版あり 插图 2" data-fit="cover" title="查看第 2 张插图"><img alt="" data-lazy="1"></span><span class="thumb" data-src="https://booth.pximg.net/5f4fa759-1a9d-48f8-a79c-48e91f3b739a/i/9316232/20fb0061-8b51-43b9-b231-79e5c469c754_base_resized.jpg" data-alt="【VRChatワールドギミック】焚き火＋焼けるマシュマロ串｜無料版あり 插图 3" data-fit="cover" title="查看第 3 张插图"><img alt="" data-lazy="1"></span></div></div><div class="info"><div class="badges"><span class="badge cat" data-zh="3D 工具・系统">3Dツール・システム</span><span class="badge tag" data-zh="棉花糖">マシュマロ</span><span class="badge tag" data-zh="篝火">焚き火</span><span class="badge warn">部分免费 · 样品/试用</span><span class="badge day">12-06 发布</span></div><div class="name" title="免费变体：無料版；付费变体：有料版 500" data-zh="【VRChat世界噱头】篝火+烤棉花糖串|提供免费版本">【VRChatワールドギミック】焚き火＋焼けるマシュマロ串｜無料版あり</div><div class="priceline"><div class="price" title="按 2026-12-07 中国外汇交易中心受权公布的中间价 100 JPY = 4.1609 CNY 换算；实际结算汇率无法验证"><span class="cny">0 元</span><span class="jpy">0 JPY（另有付费变体）</span></div></div></div></a>
@@ -610,4 +706,68 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('main section').forEach(function(s){obs.observe(s);});
 }
 </script>
+<!--THEME_JS_START-->
+<script>
+/* Theme helpers: a back-to-top button, swiping between a card's pictures on
+   touch screens (reusing the fair loader's pick()), and a guard so a swipe
+   never opens the item link. Pure DOM work, no network requests. */
+(function(){
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='totop';
+  btn.title='回到顶部'; btn.setAttribute('aria-label','回到顶部');
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" '+
+    'stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(btn);
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  var ticking=false;
+  function sync(){ticking=false;btn.classList.toggle('show',(window.pageYOffset||0)>700);}
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;window.requestAnimationFrame(sync);}
+  },{passive:true});
+  sync();
+
+  function thumbsOf(card){return [].slice.call(card.querySelectorAll('.thumb'));}
+  function activeIndex(list){
+    for(var i=0;i<list.length;i++){if(list[i].classList.contains('is-active'))return i;}
+    return 0;
+  }
+  function mark(card){
+    var list=thumbsOf(card), hero=card.querySelector('.hero');
+    if(hero&&list.length>1)hero.setAttribute('data-pos',(activeIndex(list)+1)+'/'+list.length);
+  }
+  [].forEach.call(document.querySelectorAll('.card'),mark);
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('.thumb'):null;
+    if(t){var c=t.closest('.card'); if(c)window.setTimeout(function(){mark(c);},0);}
+  });
+
+  var sx=0, sy=0, card=null, swipedAt=0;
+  document.addEventListener('touchstart',function(e){
+    var h=e.target.closest?e.target.closest('.hero'):null;
+    card=(h&&e.touches.length===1)?h.closest('.card'):null;
+    if(card){sx=e.touches[0].clientX; sy=e.touches[0].clientY;}
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!card)return;
+    var c=card; card=null;
+    var t=e.changedTouches&&e.changedTouches[0];
+    if(!t)return;
+    var dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    var list=thumbsOf(c);
+    if(list.length<2||!window._boothImg)return;
+    var n=list.length, next=(activeIndex(list)+(dx<0?1:-1)+n)%n;
+    window._boothImg.pick(list[next]);
+    mark(c);
+    swipedAt=Date.now();
+    if(navigator.vibrate)try{navigator.vibrate(8);}catch(err){}
+  },{passive:true});
+  document.addEventListener('click',function(e){
+    if(Date.now()-swipedAt<450&&e.target.closest&&e.target.closest('.card')){
+      e.preventDefault(); e.stopPropagation();
+    }
+  },true);
+})();
+</script>
+<!--THEME_JS_END-->
 </body></html>
