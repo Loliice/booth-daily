@@ -3,41 +3,58 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>往期日报归档 · Booth近期VRchat免费、热门商品/每日10：00更新</title>
 <style>
-:root{--ink:#141414;--paper:#fffdf4;--bg:#fff4c9;--yellow:#ffd600;--red:#e8112d;--pink:#ff3d8b;
-  --muted:#5f5a4d;--font:"Hiragino Maru Gothic ProN","Hiragino Sans","M PLUS Rounded 1c","Yu Gothic UI",
-  "Meiryo","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+:root{
+  /* One warm palette built around the BOOTH brand red #fc4d50 (from booth.pm CSS).
+     Legacy variable names are kept so every rule below follows the new tone. */
+  --ink:#2a1a1c; --paper:#fffaf7; --bg:#fff2ec; --yellow:#ffd3c0; --red:#fc4d50;
+  --pink:#ff6f7a; --blue:#c62f3e; --cyan:#ffb08a; --orange:#ff8a66; --free:#c62f3e;
+  --muted:#7b5f5b; --line:#2a1a1c; --brand:#fc4d50; --warn:#b4492f;
+  --deep:#c62f3e; --coral:#ff7a6b; --peach:#ffb38a; --blush:#ffe5dc;
+  --grad:linear-gradient(120deg,#fc4d50 0%,#ff6a66 40%,#ff8f73 72%,#ffb38a 100%);
+  --grad-rev:linear-gradient(120deg,#ff8f73 0%,#fc4d50 100%);
+  --logo:url(https://asset.booth.pm/assets/booth_logo-cd38e1da31e93676b081bd8f0aca2805f758f514c8e95dc3f1a8aac5e58dffec.svg);
+  --font:"Hiragino Maru Gothic ProN","Hiragino Sans","M PLUS Rounded 1c","Yu Gothic UI",
+    "Meiryo","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;
-  background-color:var(--bg);background-image:radial-gradient(rgba(232,17,45,.14) 1.6px,transparent 1.9px);
+  background-color:var(--bg);background-image:radial-gradient(rgba(252,77,80,.10) 1.6px,transparent 1.9px);
   background-size:16px 16px;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
-.masthead{position:relative;overflow:hidden;padding:40px 0 34px;background:var(--yellow);
+/* Masthead: BOOTH brand gradient. The official logo is hotlinked from
+   asset.booth.pm (never copied into the repo): a white sticker above the title
+   and a large faint watermark on the right. */
+.masthead{position:relative;overflow:hidden;padding:40px 0 40px;background:var(--grad);
   border-bottom:4px solid var(--ink)}
-.masthead:before{content:"";position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;
-  transform:translate(-50%,-50%);pointer-events:none;opacity:.6;
-  background:repeating-conic-gradient(from 0deg,#fff 0deg 2.2deg,transparent 2.2deg 7.5deg)}
+.masthead:before{content:"";position:absolute;right:-60px;top:50%;width:600px;height:215px;
+  transform:translateY(-50%) rotate(-9deg);pointer-events:none;opacity:.22;mix-blend-mode:screen;
+  background:var(--logo) center/contain no-repeat}
 .masthead:after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse at 30% 55%,rgba(255,214,0,1) 0,rgba(255,214,0,.86) 30%,rgba(255,214,0,0) 66%)}
-.masthead .wrap{position:relative;z-index:1}
+  background:radial-gradient(circle at 6% -10%,rgba(255,255,255,.36) 0,rgba(255,255,255,0) 40%),
+    radial-gradient(circle at 72% 125%,rgba(255,232,214,.6) 0,rgba(255,232,214,0) 48%)}
+.masthead .wrap{position:relative;z-index:1;padding-right:0}
+.masthead .wrap:before{content:"";display:block;width:152px;height:56px;margin:0 0 16px;
+  background:#fff var(--logo) center/124px 44px no-repeat;border:3px solid var(--ink);border-radius:12px;
+  box-shadow:4px 4px 0 var(--ink);transform:rotate(-3deg)}
 .kicker{display:inline-block;margin:0 0 14px;padding:5px 14px 5px 12px;font-size:12px;font-weight:900;
-  letter-spacing:.18em;color:var(--yellow);background:var(--ink);transform:skew(-10deg);
-  box-shadow:3px 3px 0 var(--red)}
+  letter-spacing:.18em;color:#fff;background:var(--ink);transform:skew(-10deg);
+  box-shadow:3px 3px 0 var(--deep)}
 h1{margin:0;font-size:clamp(28px,4.4vw,46px);line-height:1.25;font-weight:900;color:#fff;
   transform:rotate(-1.5deg);transform-origin:left center;
   text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),
-    0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink),7px 7px 0 var(--red)}
+    0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink),7px 7px 0 var(--deep)}
 .sub{display:inline-block;margin:18px 0 0;padding:5px 14px;font-size:13px;font-weight:800;background:#fff;
   border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
 .archivebar{background:var(--paper);border-bottom:3px solid var(--ink)}
 .archivebar .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px;
   padding-top:12px;padding-bottom:12px;overflow-x:visible}
 .archivebar a{display:inline-block;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:900;
-  border:2.5px solid var(--ink);color:#fff;background:var(--red);text-decoration:none;white-space:nowrap;
+  border:2.5px solid var(--ink);color:#fff;background:var(--grad);text-decoration:none;white-space:nowrap;
   box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .archivebar a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 main{padding:30px 0 44px}
 h2.year{display:inline-block;margin:20px 0 16px;padding:6px 18px;font-size:19px;font-weight:900;color:#fff;
-  background:var(--pink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:skew(-8deg);
+  background:var(--grad);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:skew(-8deg);
   text-shadow:2px 2px 0 var(--ink)}
 .month{margin:0 0 22px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:16px 20px;
   box-shadow:6px 6px 0 var(--ink)}
@@ -51,12 +68,14 @@ h2.year{display:inline-block;margin:20px 0 16px;padding:6px 18px;font-size:19px;
 .days a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .days em{font-style:normal;margin-left:6px;padding:1px 7px;font-size:11px;font-weight:900;color:#fff;
   background:var(--red);border-radius:999px}
-footer{padding:22px 28px 38px;color:#ece6d2;font-size:12px;line-height:1.8;background:var(--ink);
-  border-top:6px solid var(--yellow)}
+footer{padding:22px 28px 38px;color:#f5e6e1;font-size:12px;line-height:1.8;background:var(--ink);
+  border-top:6px solid var(--red)}
 footer.wrap{max-width:none;margin:0}
 @media(hover:hover){.archivebar a:hover,.days a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
   .days a:hover{background:var(--yellow)}}
 @media(max-width:760px){.wrap{padding:0 14px}.masthead{padding:28px 0 24px}h1{font-size:clamp(24px,7vw,32px)}
+  .masthead .wrap:before{width:112px;height:42px;margin-bottom:12px;background-size:92px 33px}
+  .masthead:before{width:300px;height:108px;right:-70px;top:auto;bottom:-14px;transform:rotate(-9deg)}
   .month{padding:14px;box-shadow:4px 4px 0 var(--ink)}
   .days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .days a{padding:12px 8px;text-align:center;font-size:13px}
