@@ -570,8 +570,10 @@ h1{margin:0;max-width:none;white-space:nowrap;line-height:1.25;font-weight:900;
 /*CONTROLS_APPLY_START*/
 (function(){
   var KEY='boothDaily.blockedShops.v1';
-  var DEFAULTS=["https://umi-koe.booth.pm/"];
-  var NAMES={"https://umi-koe.booth.pm/": "うみの声"};
+  var VKEY='boothDaily.defaultsVersion';
+  var VERSION=2;
+  var DEFAULTS=["https://umi-koe.booth.pm/", "https://critic-tools.booth.pm/"];
+  var NAMES={"https://umi-koe.booth.pm/": "うみの声", "https://critic-tools.booth.pm/": "critic-tools"};
   function norm(v){
     if(!v)return '';
     v=String(v).trim().toLowerCase();
@@ -583,10 +585,25 @@ h1{margin:0;max-width:none;white-space:nowrap;line-height:1.25;font-weight:900;
   function read(){
     try{
       var raw=localStorage.getItem(KEY);
-      if(raw===null){localStorage.setItem(KEY,JSON.stringify(DEFAULTS));return DEFAULTS.slice();}
+      if(raw===null){
+        localStorage.setItem(KEY,JSON.stringify(DEFAULTS));
+        localStorage.setItem(VKEY,String(VERSION));
+        return DEFAULTS.slice();
+      }
       var arr=JSON.parse(raw);
-      if(!Array.isArray(arr))return DEFAULTS.slice();
-      return arr.map(norm).filter(Boolean);
+      if(!Array.isArray(arr))arr=DEFAULTS.slice();
+      var list=arr.map(norm).filter(Boolean);
+      var seen={};list.forEach(function(u){seen[u]=1;});
+      var v=parseInt(localStorage.getItem(VKEY)||'0',10);
+      if(v<VERSION){
+        // Defaults missing from the stored list are appended once per version
+        // bump. A visitor's own extra shops survive, and the migration does not
+        // repeat on every page load.
+        DEFAULTS.forEach(function(u){if(!seen[u]){list.push(u);seen[u]=1;}});
+        localStorage.setItem(KEY,JSON.stringify(list));
+        localStorage.setItem(VKEY,String(VERSION));
+      }
+      return list;
     }catch(err){return DEFAULTS.slice();}
   }
   function save(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(err){}}
@@ -608,7 +625,9 @@ h1{margin:0;max-width:none;white-space:nowrap;line-height:1.25;font-weight:900;
     add:function(v){var u=norm(v);if(!u)return false;
       if(blocked.indexOf(u)<0){blocked.push(u);save(blocked);apply();}return true;},
     remove:function(u){blocked=blocked.filter(function(x){return x!==u;});save(blocked);apply();},
-    reset:function(){blocked=DEFAULTS.slice();save(blocked);return apply();},
+    reset:function(){blocked=DEFAULTS.slice();save(blocked);
+      try{localStorage.setItem(VKEY,String(VERSION));}catch(err){}
+      return apply();},
     apply:apply,
     resetForVerify:function(){blocked=[];save([]);return apply();}};
   window._boothControls=api;
